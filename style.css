@@ -1,0 +1,121 @@
+/* Palette: https://coolors.co/palette/cdb4db-ffc8dd-ffafcc-bde0fe-a2d2ff */
+:root {
+  --thistle: #cdb4db;
+  --fairy: #ffc8dd;
+  --carnation: #ffafcc;
+  --sky: #bde0fe;
+  --blue: #a2d2ff;
+  --ink: #5a3d5c;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(160deg, var(--fairy) 0%, var(--thistle) 100%);
+  color: var(--ink);
+  font-family: "Pixelify Sans", system-ui, sans-serif;
+  font-variant-ligatures: none;
+}
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 16px 40px;
+  text-align: center;
+}
+
+h1 {
+  margin: 8px 0 4px;
+  font-size: clamp(2rem, 6vw, 3.4rem);
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-shadow: 3px 3px 0 var(--carnation);
+}
+
+.heart { color: var(--carnation); text-shadow: 3px 3px 0 #fff; }
+
+.hint { margin: 0 0 20px; font-size: 1.1rem; }
+
+.frame {
+  position: relative;
+  padding: 10px;
+  background: var(--carnation);
+  border-radius: 18px;
+  box-shadow: 0 0 0 4px #fff, 8px 8px 0 4px var(--thistle);
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  image-rendering: pixelated;
+  touch-action: none;
+  background: var(--thistle);
+}
+
+.bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  font-size: 1.2rem;
+}
+
+button {
+  font: inherit;
+  color: var(--ink);
+  background: var(--sky);
+  border: 3px solid #fff;
+  border-radius: 10px;
+  padding: 4px 14px;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--blue);
+}
+button:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--blue); }
+
+.tools {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  gap: 6px;
+  padding: 6px;
+  background: rgba(255, 246, 250, 0.85);
+  border: 3px solid var(--carnation);
+  border-radius: 12px;
+}
+.tools button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  font-size: 1rem;
+  background: #fff;
+  box-shadow: 2px 2px 0 var(--thistle);
+}
+.tools button[aria-pressed="true"] {
+  background: var(--fairy);
+  border-color: var(--carnation);
+  box-shadow: inset 2px 2px 0 var(--carnation);
+}
+.tools img { height: 18px; image-rendering: pixelated; }
+
+@media (max-width: 600px) {
+  .tools { top: 14px; right: 14px; gap: 4px; padding: 4px; }
+  .tools button { padding: 2px 6px; font-size: 0.85rem; }
+  .tools img { height: 14px; }
+}
+
+/* the button for whatever kitty is asking for */
+.tools button.wanted {
+  background: var(--sky);
+  animation: wiggle 0.6s ease-in-out infinite;
+}
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-7deg) scale(1.08); }
+  75% { transform: rotate(7deg) scale(1.08); }
+}

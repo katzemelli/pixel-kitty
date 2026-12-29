@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pixel Kitty</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Pixel Kitty <span class="heart">&hearts;</span></h1>
+    <p class="hint" id="hint">Hold your mouse button (or finger) and stroke the kitty to pet her.</p>
+
+    <div class="frame">
+      <nav class="tools" aria-label="What to do with kitty">
+        <button type="button" data-tool="pet" data-icon="heart" aria-pressed="true"><img alt=""> pet</button>
+        <button type="button" data-tool="treat" data-icon="fish" aria-pressed="false"><img alt=""> treat</button>
+        <button type="button" data-tool="play" data-icon="toy" aria-pressed="false"><img alt=""> play</button>
+      </nav>
+      <canvas id="game" width="1672" height="941" aria-label="A pixel cat wandering around a cosy room"></canvas>
+    </div>
+
+    <div class="bar">
+      <span id="pets">&hearts; 0 pets</span>
+      <button id="sound" type="button">sound: off</button>
+    </div>
+  </main>
+
+  <script src="src/sprites.js"></script>
+  <script src="src/config.js"></script>
+  <script src="src/images.js"></script>
+  <script src="src/state.js"></script>
+  <script src="src/input.js"></script>
+  <script src="src/treats-and-toy.js"></script>
+  <script src="src/sound.js"></script>
+  <script src="src/room.js"></script>
+  <script src="src/closeup.js"></script>
+  <script src="src/knockables.js"></script>
+  <script src="src/cat.js"></script>
+  <script src="src/draw.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>
